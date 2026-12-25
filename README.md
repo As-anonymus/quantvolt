@@ -2,9 +2,9 @@
 
 A local, free-to-run quantitative trading terminal for NSE equities. It scans the NIFTY 200, tests strategies on real history, replays past sessions and paper trades with simulated money.
 
-[![Watch the 48-second demo](media/preview.gif)](media/demo.mp4)
+https://github.com/user-attachments/assets/d2a6696b-34c6-4d30-9418-09c41c4e0504
 
-**[Watch the 48-second demo with sound](media/demo.mp4)**. It shows invented companies and prices.
+Turn the sound on. The companies and prices are invented. [Full HD version](https://github.com/As-anonymus/quantvolt/raw/main/media/demo.mp4)
 
 **It cannot place real orders.** It reads your Groww account and simulates everything else.
 
