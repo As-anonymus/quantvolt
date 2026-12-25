@@ -1,0 +1,9 @@
+data
+backups
+**/.venv
+**/node_modules
+**/.next
+frontend/out
+**/__pycache__
+.git
+.env

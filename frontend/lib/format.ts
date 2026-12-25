@@ -1,0 +1,12 @@
+const nf = (d: number) => new Intl.NumberFormat("en-IN", { minimumFractionDigits: d, maximumFractionDigits: d });
+export const num = (x: number | null | undefined, d = 2) => (x == null ? "–" : nf(d).format(x));
+export const inr = (x: number | null | undefined, d = 0) => (x == null ? "–" : `${x < 0 ? "−" : ""}₹${nf(d).format(Math.abs(x))}`);
+export const signed = (x: number | null | undefined, d = 2, unit = "") => (x == null ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${unit === "₹" ? "₹" : ""}${nf(d).format(Math.abs(x))}${unit === "₹" ? "" : unit}`);
+export const tone = (x: number | null | undefined) => (x == null || x === 0 ? "text-dim" : x > 0 ? "text-up" : "text-down");
+const t = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour12: false, ...o });
+export const hm = (ts: number) => t({ hour: "2-digit", minute: "2-digit" }).format(ts * 1000);
+export const dhm = (ts: number) => t({ day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(ts * 1000);
+export const dmy = (d: string | number) => t({ day: "numeric", month: "short", year: "numeric" }).format(typeof d === "number" ? d * 1000 : new Date(d + "T06:00:00Z"));
+export const words = (s: string) => { const w = s.replace(/_/g, " ").toLowerCase(); return w[0].toUpperCase() + w.slice(1); };
+const EXIT: Record<string, string> = { STOP: "Stop hit", TARGET: "Target hit", TIME: "Time limit", SQUARE_OFF: "End of day", MANUAL: "Closed by you", RISK_HALT: "Risk limit", SESSION_END: "Session ended", NO_DATA: "Prices stopped" };
+export const exitWhy = (r: string) => EXIT[r] ?? words(r);

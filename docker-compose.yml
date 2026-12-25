@@ -1,0 +1,12 @@
+# Published on this computer only. For remote access put an HTTPS reverse proxy in front and set QT_COOKIE_SECURE=true.
+services:
+  terminal:
+    build: .
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["terminal-data:/app/data"]
+    environment:
+      QT_OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    restart: unless-stopped
+volumes:
+  terminal-data:
